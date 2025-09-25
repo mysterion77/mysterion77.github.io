@@ -27,15 +27,16 @@ body{
   height: 320px;
 }
 .open .ico{
-  animation: open 4s;
+  -webkit-animation: open 4s;
+          animation: open 4s;
   transform: scale(10);
 }
 .ico .title{
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-left: -95px;
-  margin-top: -73px;
+  margin-left: -60px;
+  margin-top: -65px;
   z-index: 4;
   font-size: 50px;
   font-family: 'Pacifico', cursive;
@@ -77,15 +78,18 @@ body{
   z-index: 3;
 }
 .ico:after{
-  animation: explode 4s infinite;
+  -webkit-animation: explode 4s infinite;
+          animation: explode 4s infinite;
 }
 
 
 .ico2:before{
-  animation: explodeSmall 3s infinite;
+  -webkit-animation: explodeSmall 3s infinite;
+          animation: explodeSmall 3s infinite;
 }
 .ico2:after{
-  animation: explodeSmall 2s infinite;
+  -webkit-animation: explodeSmall 2s infinite;
+          animation: explodeSmall 2s infinite;
 }
 
 
@@ -98,7 +102,8 @@ body{
 .open .endtext{
   top:0;
   opacity: 1;
-  animation: show 5s;
+  -webkit-animation: show 5s;
+          animation: show 5s;
 }
 .endtext .close{
   position: absolute;
@@ -125,6 +130,18 @@ body{
 }
 
 
+@-webkit-keyframes explode {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+}
+
+
 @keyframes explode {
     from {
       transform: scale(1);
@@ -132,6 +149,16 @@ body{
     }
     to {
       transform: scale(1.6);
+      opacity: 0;
+    }
+}
+@-webkit-keyframes explodeSmall {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.2);
       opacity: 0;
     }
 }
@@ -147,12 +174,33 @@ body{
 }
 
 
+@-webkit-keyframes open {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(10);
+    }
+}
+
+
 @keyframes open {
     from {
       transform: scale(1);
     }
     to {
       transform: scale(10);
+    }
+}
+
+@-webkit-keyframes show {
+    from {
+      opacity: 0;
+      top: -100px;
+    }
+    to {
+      opacity: 1;
+      top:0;
     }
 }
 
